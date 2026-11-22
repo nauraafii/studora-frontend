@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { CalendarDays, Check, CircleCheck, Pencil, Plus, Trash2 } from "lucide-react";
+import { CalendarDays, Check, ChevronRight, CircleCheck, Pencil, Plus, Trash2 } from "lucide-react";
 import { PageHeading } from "@/components/shared/PageHeading";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -87,11 +87,11 @@ export function PlanScreen() {
     </form></Card> : null}
     {notice ? <p className="notice notice-green" role="status">{notice}</p> : null}
     <div className="content-aside-grid"><div className="stack">
-      <Card className="week-strip" aria-label="Pilih hari rencana belajar">{days.map((value) => {
+      <div className="week-strip-navigation"><Card className="week-strip" aria-label="Pilih hari rencana belajar" aria-describedby="week-strip-hint">{days.map((value) => {
         const daySessions = sessions.filter((session) => sessionDate(session) === value);
         const done = daySessions.length > 0 && daySessions.every((session) => completedIds.includes(session.id));
         return <button type="button" aria-pressed={day === value} className={day === value ? "day-cell is-active" : "day-cell"} key={value} onClick={() => setDay(value)}><span>{formatDate(value, { weekday: "short" })}</span><strong>{formatDate(value, { day: "numeric" })}</strong><small>{done ? "Selesai" : `${daySessions.length} sesi`}</small></button>;
-      })}</Card>
+      })}</Card><p id="week-strip-hint" className="week-strip-hint">Geser untuk tanggal lainnya<ChevronRight size={14} aria-hidden="true" /></p></div>
       <div className="day-caption">{formatDate(day, { weekday: "long", day: "numeric", month: "long" })}<span className="muted">{visible.length} sesi · {formatDuration(visible.reduce((total, session) => total + session.durationMinutes, 0))}</span></div>
       {visible.map((session) => {
         const isComplete = completedIds.includes(session.id);

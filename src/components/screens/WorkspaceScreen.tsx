@@ -145,7 +145,7 @@ export function WorkspaceScreen() {
       <div className="chat-service-status" role="status"><span aria-hidden="true" /><strong>Mode simulasi</strong><span>AI belum tersambung; materi belum dianalisis.</span></div>
       <form className="chat-workspace" onSubmit={startSession} aria-label="Siapkan sesi belajar">
         <section className="chat-panel" aria-label="Penyusun sesi belajar">
-          <div className="chat-panel-header"><div><h2>Siapkan sesi belajar</h2><p>Pilih materi, bantuan yang dibutuhkan, lalu tulis instruksi.</p></div><Sparkles className="chat-panel-header-icon" size={20} aria-hidden="true" /></div>
+          <div className="chat-panel-header"><div><h2>Siapkan sesi belajar</h2><p>Pilih materi, bantuan yang dibutuhkan, lalu tulis instruksi.</p></div><span className="chat-panel-header-icon" aria-hidden="true"><Sparkles size={18} /></span></div>
           <div className="chat-composer">
             <MaterialPicker materials={materials} selectedIds={preferences.selectedMaterialIds} onChange={(ids) => setPreference("selectedMaterialIds", ids)} />
             <p className="chat-context-hint"><Link href="/pustaka-materi" className="text-link">Buka pustaka materi</Link> untuk menambahkan file baru.</p>

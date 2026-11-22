@@ -40,13 +40,13 @@ export function WeeklyProgressChart() {
     <section className="dashboard-progress" aria-labelledby="weekly-progress-title">
       <div className="dashboard-progress-heading">
         <div>
-          <h2 id="weekly-progress-title">Progres belajar minggu ini</h2>
+          <h2 id="weekly-progress-title">Rencana sesi minggu ini</h2>
           <p>Durasi sesi belajar yang Anda jadwalkan per hari.</p>
         </div>
         {scheduledThisWeek.length ? (
           <div className="dashboard-completion" aria-label={`${completion}% sesi minggu ini ditandai selesai`}>
             <strong>{completion}%</strong>
-            <span>{completedThisWeek} dari {scheduledThisWeek.length} sesi</span>
+            <span>{completedThisWeek} dari {scheduledThisWeek.length} sesi selesai</span>
           </div>
         ) : null}
       </div>
@@ -84,7 +84,7 @@ export function WeeklyProgressChart() {
                 itemStyle={{ color: "var(--text)" }}
                 labelStyle={{ color: "var(--text-muted)", marginBottom: 4 }}
               />
-              <Bar dataKey="minutes" name="Durasi sesi" fill="var(--accent)" radius={[8, 8, 2, 2]} maxBarSize={42} />
+              <Bar dataKey="minutes" name="Durasi sesi" fill="var(--accent)" stroke="var(--accent-boundary)" strokeWidth={1} radius={[8, 8, 2, 2]} maxBarSize={42} />
             </BarChart>
           </ResponsiveContainer>
         </div>

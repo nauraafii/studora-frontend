@@ -7,7 +7,7 @@ export function AIActivityLog() {
     <Card>
       <div className="card-head"><h2 className="card-title">Aktivitas AI</h2><Link className="text-link" href="/riwayat">Buka riwayat</Link></div>
       <div className="list-row">
-        <span className="status-icon is-blue"><Sparkles size={15} aria-hidden="true" /></span>
+        <span className="status-icon is-ai"><Sparkles size={15} aria-hidden="true" /></span>
         <div className="list-main"><strong>Belum ada eksekusi AI</strong><span>Layanan AI belum tersambung. Draf lokal dan kuis tersimpan di Riwayat Belajar.</span></div>
       </div>
     </Card>
