@@ -17,6 +17,8 @@ function parseTaskRequest(text: string): Task | null {
   let dueDate: string | null = null;
   const iso = title.match(/(?:tenggat|deadline|jatuh tempo)\s*(?:tanggal\s*)?(\d{4}-\d{2}-\d{2})/i);
   if (iso) {
+    const parsedDate = new Date(`${iso[1]}T00:00:00.000Z`);
+    if (Number.isNaN(parsedDate.getTime()) || parsedDate.toISOString().slice(0, 10) !== iso[1]) return null;
     dueDate = iso[1];
     title = title.replace(iso[0], "").trim().replace(/[,;–-]+$/, "").trim();
   }
@@ -142,7 +144,7 @@ export function AssistantPanel() {
     const task = parseTaskRequest(text);
     const reply: AssistantMessage = task
       ? { id: makeId(), role: "assistant", content: `Simulasi: tugas “${task.title}” ditambahkan${task.dueDate ? ` dengan tenggat ${task.dueDate}` : " tanpa tenggat"}. Tugas muncul di Tugas & Tenggat pada perangkat ini.`, createdAt: now, task }
-      : { id: makeId(), role: "assistant", content: "Mode simulasi belum memahami perintah ini. Coba: “Tambahkan tugas Laporan praktikum tenggat 2026-11-20”. Untuk aksi AI sungguhan, layanan backend perlu tersambung.", createdAt: now };
+      : { id: makeId(), role: "assistant", content: "Mode simulasi belum memahami perintah ini. Gunakan “Tambahkan tugas [nama] tenggat YYYY-MM-DD” dengan tanggal yang valid, atau tambah tugas melalui Tugas & Tenggat.", createdAt: now };
     appendMessage(thread.id, { id: makeId(), role: "user", content: text, createdAt: now });
     appendMessage(thread.id, reply);
     setActiveId(thread.id);

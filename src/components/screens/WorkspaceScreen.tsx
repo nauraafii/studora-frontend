@@ -141,11 +141,11 @@ export function WorkspaceScreen() {
 
   return <main className="page-content chat-page-content">
     <>
-      <PageHeading title="Ruang Kerja AI" description="Pilih materi, tentukan jenis bantuan, lalu tulis permintaan." />
+      <PageHeading title="Ruang Kerja AI" description="Pilih materi dan jenis bantuan untuk memulai percakapan belajar di Asisten AI." />
       <div className="chat-service-status" role="status"><span aria-hidden="true" /><strong>Mode simulasi</strong><span>AI belum tersambung; materi belum dianalisis.</span></div>
       <form className="chat-workspace" onSubmit={startSession} aria-label="Siapkan sesi belajar">
         <section className="chat-panel" aria-label="Penyusun sesi belajar">
-          <div className="chat-panel-header"><div><h2>Siapkan sesi belajar</h2><p>Pilih materi, bantuan yang dibutuhkan, lalu tulis instruksi.</p></div><span className="chat-panel-header-icon" aria-hidden="true"><Sparkles size={18} /></span></div>
+          <div className="chat-panel-header"><div><h2>Siapkan sesi belajar</h2></div><span className="chat-panel-header-icon" aria-hidden="true"><Sparkles size={18} /></span></div>
           <div className="chat-composer">
             <MaterialPicker materials={materials} selectedIds={preferences.selectedMaterialIds} onChange={(ids) => setPreference("selectedMaterialIds", ids)} />
             <p className="chat-context-hint"><Link href="/pustaka-materi" className="text-link">Buka pustaka materi</Link> untuk menambahkan file baru.</p>
@@ -173,7 +173,7 @@ export function WorkspaceScreen() {
               <span>{selectedMaterials.length ? `${selectedMaterials.length} materi dipilih` : "Pilih materi dan tulis permintaan untuk melanjutkan."}</span>
               <Button type="submit" disabled={!selectedMaterials.length || !prompt.trim()}><Play size={15} aria-hidden="true" />Jalankan sesi</Button>
             </div>
-            <p className="chat-disclaimer">Sesi langsung tersimpan di Riwayat. AI belum memproses materi saat ini.</p>
+            <p className="chat-disclaimer">Sesi dibuka di Asisten AI dan tersimpan di Riwayat pada perangkat ini. AI belum memproses materi.</p>
           </div>
         </section>
       </form>

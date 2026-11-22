@@ -55,6 +55,16 @@ export function DashboardScreen() {
         <PageHeading title="Ruang belajar Anda" description="Kumpulkan materi, atur rencana, dan lanjutkan belajar dalam satu tempat." />
       </div>
 
+      {materials.length === 0 && studySessions.length === 0 && tasks.length === 0 ? (
+        <section className="dashboard-getting-started" aria-labelledby="getting-started-title">
+          <div><h2 id="getting-started-title">Mulai dari materi Anda</h2><p>Tambahkan bahan belajar untuk menyiapkan sesi, atau coba ruang belajar dengan data contoh.</p></div>
+          <div className="dashboard-getting-started-actions">
+            <Link className="button button-primary" href="/pustaka-materi">Tambah materi<ArrowRight size={15} aria-hidden="true" /></Link>
+            {!samplePackLoaded ? <button type="button" className="button button-secondary" onClick={loadSamplePack}>Muat paket contoh</button> : null}
+          </div>
+        </section>
+      ) : null}
+
       <section className="dashboard-overview" aria-label="Ringkasan ruang belajar">
         <Link href="/pustaka-materi" aria-label={`${materials.length} materi tersimpan, buka pustaka`}>
           <span className="dashboard-overview-icon"><Layers3 size={20} aria-hidden="true" /></span>
@@ -177,7 +187,7 @@ export function DashboardScreen() {
         </section>
       </div>
 
-      {!samplePackLoaded && materials.length === 0 ? (
+      {!samplePackLoaded && materials.length === 0 && (studySessions.length > 0 || tasks.length > 0) ? (
         <div className="sample-pack-prompt">
           <div><strong>Coba alur belajar dengan paket contoh</strong><p>Materi, catatan, kuis, dan rencana contoh akan ditambahkan ke ruang belajar lokal.</p></div>
           <button type="button" className="button button-secondary" onClick={loadSamplePack}>Muat paket contoh</button>

@@ -40,7 +40,7 @@ export function HistoryScreen() {
       </section>
       <div className="history-columns">
         <section className="stack" aria-labelledby="draft-history-heading">
-          <div className="section-heading"><div><h2 id="draft-history-heading">Draf belajar</h2><p>{drafts.length} draf tersimpan secara lokal</p></div><Badge tone="blue">{drafts.length}</Badge></div>
+          <div className="section-heading"><div><h2 id="draft-history-heading">Draf lama</h2><p>{drafts.length} draf dari alur sebelumnya · belum dianalisis AI</p></div><Badge tone="blue">{drafts.length}</Badge></div>
           {sortedDrafts.length ? <Card className="history-list">
             {sortedDrafts.map((draft) => {
               const material = materials.find((item) => item.id === draft.materialId);
@@ -54,7 +54,7 @@ export function HistoryScreen() {
                 <Link href={nextHref} className="text-link">{nextLabel}</Link>
               </article>;
             })}
-          </Card> : <div className="empty-panel"><EmptyState title="Belum ada draf tersimpan" description="Draf lama yang belum dijalankan akan tetap tersimpan di sini." /><Link href="/workspace-ai" className="button button-primary">Buka Ruang Kerja AI</Link></div>}
+          </Card> : <div className="empty-panel"><EmptyState title="Tidak ada draf lama" description="Draf dari alur sebelumnya akan muncul di sini." /><Link href="/workspace-ai" className="button button-primary">Buka Ruang Kerja AI</Link></div>}
         </section>
 
         <section className="stack" aria-labelledby="quiz-history-heading">

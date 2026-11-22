@@ -1252,7 +1252,8 @@ body { color: var(--text); background: var(--canvas); }
 .material-picker-dialog-heading { display: flex; min-width: 0; align-items: flex-start; justify-content: space-between; gap: 16px; }
 .material-picker-dialog [data-slot="dialog-title"], .material-picker-dialog h2 { margin: 0; font-size: 19px; }
 .material-picker-dialog-heading p { max-width: 62ch; margin: 6px 0 0; color: var(--text-muted); font-size: 13px; line-height: 1.5; }
-.material-picker-close { width: 40px; min-width: 40px; padding: 0; }
+.button.material-picker-close { width: 40px; min-width: 40px; padding: 0; }
+.material-picker-close svg { flex: 0 0 auto; }
 .material-picker-dialog > .inline-search { width: 100%; min-width: 0; }
 .material-picker-list { display: grid; min-height: 0; grid-auto-rows: max-content; align-content: start; gap: 8px; overflow-y: auto; overscroll-behavior: contain; padding: 1px 3px 1px 1px; scroll-padding: 8px; }
 .material-picker-option { display: grid; min-width: 0; min-height: 68px; grid-template-columns: 20px 36px minmax(0, 1fr); align-items: center; gap: 11px; border: 1px solid var(--line); border-radius: 11px; background: var(--surface); padding: 10px 12px; cursor: pointer; }
@@ -1317,6 +1318,9 @@ body { color: var(--text); background: var(--canvas); }
 @media (max-width: 640px) {
   .assistant-drawer { inset: 0; width: 100vw; border-left: 0; }
   .assistant-head { padding-top: max(12px, env(safe-area-inset-top)); }
+  .assistant-icon { width: 44px; height: 44px; }
+  .assistant-composer { grid-template-columns: minmax(0, 1fr) 44px; }
+  .assistant-composer > button { width: 44px; height: 44px; }
 }
 @media (max-width: 640px) {
   .material-picker-heading { align-items: flex-start; flex-direction: column; }
@@ -1324,7 +1328,7 @@ body { color: var(--text); background: var(--canvas); }
   .material-picker-dialog { width: calc(100vw - 20px); max-height: 90dvh; gap: 12px; padding: 16px; }
   .material-picker-dialog .inline-search { min-height: 44px; }
   .material-picker-dialog .inline-search input { font-size: 16px; }
-  .material-picker-close { width: 44px; min-width: 44px; height: 44px; }
+  .button.material-picker-close { width: 44px; min-width: 44px; height: 44px; }
   .material-picker-dialog-footer .button { min-height: 44px; font-size: 14px; }
   .material-picker-option { grid-template-columns: 20px 32px minmax(0, 1fr); gap: 9px; padding-inline: 9px; }
   .material-picker-file-icon { width: 32px; height: 32px; }
@@ -2202,7 +2206,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .dashboard-planned-total strong { font-size: 22px; font-weight: 600; letter-spacing: -.04em; }
 .dashboard-planned-total span { color: var(--text-muted); font-size: 12px; }
 .chart-wrap { width: 100%; min-width: 0; height: 205px; }
-.dashboard-chart-empty { display: grid; min-height: 205px; align-content: center; justify-items: center; gap: 7px; border-radius: 16px; background: var(--surface-soft); padding: 20px; text-align: center; }
+.dashboard-chart-empty { display: grid; min-height: 132px; align-content: center; justify-items: center; gap: 7px; border-radius: 16px; background: var(--surface-soft); padding: 20px; text-align: center; }
 .dashboard-chart-empty strong { font-size: 14px; }
 .dashboard-chart-empty p { margin: 0 0 5px; color: var(--text-muted); font-size: 12px; }
 .dashboard-chart-footnote { display: flex; align-items: center; justify-content: space-between; gap: 12px; border-top: 1px solid var(--line); padding-top: 11px; }
@@ -2509,3 +2513,11 @@ textarea:focus-visible, summary:focus-visible {
   outline: 2px solid var(--focus-ring);
   outline-offset: 2px;
 }
+
+/* First steps are visible before dashboard statistics when the workspace is empty. */
+.dashboard-getting-started { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 18px; padding: 18px 22px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); }
+.dashboard-getting-started > div:first-child { min-width: 0; }
+.dashboard-getting-started h2 { margin: 0; font-size: 17px; line-height: 1.35; }
+.dashboard-getting-started p { margin: 5px 0 0; color: var(--text-muted); font-size: 13px; line-height: 1.5; }
+.dashboard-getting-started-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+@media (max-width: 760px) { .dashboard-getting-started { align-items: stretch; flex-direction: column; padding: 16px; } .dashboard-getting-started-actions > * { flex: 1 1 auto; } }
