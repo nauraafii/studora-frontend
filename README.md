@@ -11,9 +11,17 @@ Studora is a study partner for university students. This repository contains the
 <details>
 <summary>Explore the dark theme, global AI assistant, and all 12 other pages</summary>
 
+### Getting started with an empty workspace
+
+![Studora dashboard before adding learning materials](docs/dashboard-empty.png)
+
 ### Global AI assistant
 
 ![Studora global AI assistant with the dashboard behind it](docs/assistant-ai.png)
+
+### Mobile study workflow
+
+<img src="docs/material-picker-mobile.png" alt="Selecting study materials on mobile" width="300"> <img src="docs/assistant-mobile.png" alt="Study assistant on mobile" width="300">
 
 ### Dashboard — dark theme
 
@@ -65,7 +73,7 @@ Open [http://localhost:3000](http://localhost:3000).
 - Write notes, take the authored sample quizzes, manage study sessions and task deadlines, and review local progress.
 - Load or remove the optional sample learning pack from the Materials page.
 
-Study data is stored in this browser and does not sync between devices. Authentication, AI generation, cloud storage, calendar sync, and live support are not connected yet. Workspace drafts save the selected material and learning preferences; they do not analyze uploaded files.
+Study data is stored in this browser and does not sync between devices. Authentication, AI generation, cloud storage, calendar sync, and live support are not connected yet. Starting a study session saves a simulated conversation and its selected materials locally; uploaded files are not analyzed by AI.
 
 ## Checks
 
