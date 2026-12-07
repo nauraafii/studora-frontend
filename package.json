@@ -1,6 +1,7 @@
 {
   "name": "studora",
   "version": "0.1.0",
+  "description": "Next.js frontend prototype and local-first study workspace for Studora.",
   "private": true,
   "engines": {
     "node": ">=20.9.0"
