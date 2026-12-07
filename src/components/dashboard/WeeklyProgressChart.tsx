@@ -84,7 +84,7 @@ export function WeeklyProgressChart() {
                 itemStyle={{ color: "var(--text)" }}
                 labelStyle={{ color: "var(--text-muted)", marginBottom: 4 }}
               />
-              <Bar dataKey="minutes" name="Durasi sesi" fill="var(--accent)" stroke="var(--accent-boundary)" strokeWidth={1} radius={[8, 8, 2, 2]} maxBarSize={42} />
+              <Bar dataKey="minutes" name="Durasi sesi" isAnimationActive={false} fill="var(--accent)" stroke="var(--accent-boundary)" strokeWidth={1} radius={[8, 8, 2, 2]} maxBarSize={42} />
             </BarChart>
           </ResponsiveContainer>
         </div>
